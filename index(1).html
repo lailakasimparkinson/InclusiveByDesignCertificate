@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certificate of Participation — Inclusive by Design</title>
+<meta name="description" content="Generate a certificate of participation for the Inclusive by Design module on Universal Design for Learning.">
+<meta name="color-scheme" content="light">
+<style>
+  :root {
+    --ink:#17212b; --muted:#53636f; --teal:#17565d; --teal-dk:#0f3d43;
+    --gold:#a8822f; --line:#ded7c6; --bg:#efebe1; --error:#9c2420;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink); line-height:1.55;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  main{max-width:780px;margin:0 auto;padding:40px 20px 64px}
+  header{margin-bottom:28px}
+  .eyebrow{
+    font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);
+    font-weight:700;margin:0 0 6px;
+  }
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:2.1rem;line-height:1.2;margin:0 0 8px;color:var(--teal-dk)}
+  .sub{margin:0;color:var(--muted)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;margin-bottom:20px}
+  .card h2{margin:0 0 10px;font-size:1.08rem}
+  .card p{margin:0 0 10px}
+  .card p:last-child{margin-bottom:0}
+  label{display:block;font-weight:650;margin:16px 0 6px}
+  input[type=text]{
+    width:100%;padding:12px 14px;font:inherit;border:1px solid #7f8b96;border-radius:7px;background:#fff;color:var(--ink)
+  }
+  input[type=text][aria-invalid=true]{border-color:var(--error);border-width:2px}
+  :focus-visible{outline:3px solid #1b6ef3;outline-offset:2px}
+  .check{display:flex;gap:11px;align-items:flex-start;margin:18px 0 2px;font-weight:400}
+  .check input{margin-top:4px;width:18px;height:18px;flex:none}
+  .hint{color:var(--muted);font-size:.88rem;margin:6px 0 0}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  button{
+    font:inherit;font-weight:650;cursor:pointer;border-radius:7px;padding:12px 20px;
+    border:2px solid var(--teal);background:var(--teal);color:#fff
+  }
+  button:hover{background:var(--teal-dk);border-color:var(--teal-dk)}
+  button.ghost{background:#fff;color:var(--teal-dk)}
+  button.ghost:hover{background:#edf4f4}
+  #status{min-height:1.5em;margin-top:14px;font-weight:650}
+  #status.error{color:var(--error)}
+  #result[hidden]{display:none}
+  .frame{background:var(--bg);padding:12px;border-radius:8px;border:1px solid var(--line)}
+  canvas{display:block;width:100%;height:auto;box-shadow:0 2px 14px rgba(20,30,40,.14)}
+  .hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .fine{font-size:.86rem;color:var(--muted);margin-top:4px}
+  @media print{
+    body{background:#fff}
+    main{max-width:none;padding:0}
+    header,.card:not(#result),.fine,.actions,#status{display:none!important}
+    #result{border:0;padding:0;margin:0}
+    #result h2{display:none}
+    .frame{border:0;padding:0;background:#fff}
+    canvas{box-shadow:none}
+    @page{size:landscape;margin:10mm}
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">Inclusive by Design</p>
+    <h1>Certificate of Participation</h1>
+    <p class="sub">For educators who have completed the module on Universal Design for Learning.</p>
+  </header>
+
+  <section class="card" aria-labelledby="about-h">
+    <h2 id="about-h">About the module</h2>
+    <p>Learners sustain focus and demonstrate understanding in different ways. When a student's difficulty staying engaged or following directions is perceived as an inherent limitation, the underlying cause may instead be related to instructional design, such as unclear task structures or single-modal instruction formats.</p>
+    <p><em>Inclusive by Design</em> is a training module for educators who work with students with varied attention needs. It introduces practical strategies for identifying learning barriers and applying UDL principles in face-to-face and virtual settings, using real-world classroom case studies and decision-making scenarios.</p>
+  </section>
+
+  <section class="card" aria-labelledby="form-h">
+    <h2 id="form-h">Create your certificate</h2>
+    <p>Enter your name as you would like it to appear. Your certificate is generated in your browser — nothing is uploaded, sent, or stored.</p>
+
+    <form id="form" novalidate>
+      <label for="name">Full name</label>
+      <input type="text" id="name" maxlength="60" autocomplete="name" spellcheck="false" aria-describedby="name-hint">
+      <p class="hint" id="name-hint">Up to 60 characters, exactly as it should be printed.</p>
+
+      <div id="code-wrap" hidden>
+        <label for="code">Completion code</label>
+        <input type="text" id="code" autocomplete="off" spellcheck="false" aria-describedby="code-hint">
+        <p class="hint" id="code-hint">Shown on the final screen of the module.</p>
+      </div>
+
+      <div class="hp" aria-hidden="true">
+        <label for="company">Leave this field blank</label>
+        <input type="text" id="company" tabindex="-1" autocomplete="off">
+      </div>
+
+      <label class="check" for="confirm">
+        <input type="checkbox" id="confirm">
+        <span>I confirm that I have completed the <em>Inclusive by Design</em> module.</span>
+      </label>
+
+      <div class="actions">
+        <button type="submit">Generate certificate</button>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section class="card" id="result" hidden aria-labelledby="result-h">
+    <h2 id="result-h">Your certificate</h2>
+    <div class="frame">
+      <canvas id="cert" width="2200" height="1700" role="img" aria-label="Certificate of participation"></canvas>
+    </div>
+    <div class="actions">
+      <button type="button" id="pdf">Download PDF</button>
+      <button type="button" id="png" class="ghost">Download PNG</button>
+      <button type="button" id="print" class="ghost">Print</button>
+    </div>
+    <p class="fine" id="idline"></p>
+  </section>
+
+  <p class="fine">This certificate is self-certified by the participant. It records participation in a professional learning module and is not an accredited qualification.</p>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ===== Settings — edit these =============================================
+     COMPLETION_CODE : leave '' to hide the code field; set e.g. 'UDL2026' to
+                       require the code shown on the module's last screen.
+     ======================================================================== */
+  var CFG = {
+    TITLE:    'Inclusive by Design',
+    SUBTITLE: 'A professional learning module on applying Universal Design for Learning to support students with varied attention needs',
+    LEAD_IN:  'has completed the self-paced professional learning module',
+    ISSUER:   'Inclusive by Design · Professional Learning Module',
+    COMPLETION_CODE: '',
+    COOLDOWN_SECONDS: 10
+  };
+
+  var W = 2200, H = 1700;
+  var SERIF = 'Georgia, "Times New Roman", "Liberation Serif", serif';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('form'), nameEl = $('name'), codeEl = $('code'), okEl = $('confirm'),
+      hpEl = $('company'), statusEl = $('status'), result = $('result'),
+      canvas = $('cert'), idline = $('idline');
+
+  var state = { name: '', date: '', id: '' };
+
+  if (CFG.COMPLETION_CODE) $('code-wrap').hidden = false;
+
+  /* ---------- helpers ---------- */
+
+  function say(msg, bad) {
+    statusEl.textContent = msg;
+    statusEl.className = bad ? 'error' : '';
+  }
+
+  function tidy(s) {
+    return s.replace(/[\u0000-\u001f\u007f-\u009f]/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  function today() {
+    var d = new Date();
+    return d.toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' });
+  }
+
+  function certId(seed) {                       // short reference, not a security token
+    var h = 0x811c9dc5;
+    for (var i = 0; i < seed.length; i++) {
+      h ^= seed.charCodeAt(i);
+      h = (h + ((h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24))) >>> 0;
+    }
+    return 'IBD-' + h.toString(36).toUpperCase().padStart(7, '0').slice(-7);
+  }
+
+  function lastRun() {
+    try { return parseInt(localStorage.getItem('ibd_cert_ts') || '0', 10) || 0; }
+    catch (e) { return 0; }
+  }
+  function markRun() {
+    try { localStorage.setItem('ibd_cert_ts', String(Date.now())); } catch (e) {}
+  }
+
+  /* ---------- drawing ---------- */
+
+  function tracked(ctx, text, cx, y, font, colour, track) {
+    ctx.font = font; ctx.fillStyle = colour; ctx.textAlign = 'left';
+    var chars = Array.from(text), total = 0, i;
+    for (i = 0; i < chars.length; i++) total += ctx.measureText(chars[i]).width + track;
+    total -= track;
+    var x = cx - total / 2;
+    for (i = 0; i < chars.length; i++) {
+      ctx.fillText(chars[i], x, y);
+      x += ctx.measureText(chars[i]).width + track;
+    }
+  }
+
+  function middle(ctx, text, y, font, colour) {
+    ctx.font = font; ctx.fillStyle = colour; ctx.textAlign = 'center';
+    ctx.fillText(text, W / 2, y);
+  }
+
+  function wrap(ctx, text, max) {
+    var words = text.split(' '), lines = [], line = '';
+    words.forEach(function (w) {
+      var t = line ? line + ' ' + w : w;
+      if (line && ctx.measureText(t).width > max) { lines.push(line); line = w; }
+      else line = t;
+    });
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  function flourish(ctx, cx, y, half) {
+    ctx.strokeStyle = '#a8822f'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(cx - half, y); ctx.lineTo(cx - 26, y);
+    ctx.moveTo(cx + 26, y); ctx.lineTo(cx + half, y);
+    ctx.stroke();
+    ctx.beginPath();                              // centre lozenge
+    ctx.moveTo(cx, y - 13); ctx.lineTo(cx + 15, y); ctx.lineTo(cx, y + 13); ctx.lineTo(cx - 15, y);
+    ctx.closePath(); ctx.fillStyle = '#a8822f'; ctx.fill();
+  }
+
+  function seal(ctx, cx, cy, r) {
+    var i, a;
+    ctx.save();
+    ctx.translate(cx, cy);
+
+    ctx.beginPath();                              // scalloped edge
+    for (i = 0; i < 24; i++) {
+      a = (i / 24) * Math.PI * 2;
+      ctx.arc(Math.cos(a) * r, Math.sin(a) * r, r * 0.13, 0, Math.PI * 2);
+    }
+    ctx.fillStyle = '#e8dcbd'; ctx.fill();
+
+    ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.fillStyle = '#f4ecd8'; ctx.fill();
+    ctx.lineWidth = 5; ctx.strokeStyle = '#a8822f'; ctx.stroke();
+
+    ctx.beginPath(); ctx.arc(0, 0, r - 22, 0, Math.PI * 2);
+    ctx.lineWidth = 2; ctx.strokeStyle = '#a8822f'; ctx.stroke();
+
+    ctx.fillStyle = '#0f3d43'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = 'bold ' + Math.round(r * 0.44) + 'px ' + SERIF;
+    ctx.fillText('UDL', 0, -r * 0.12);
+    ctx.font = Math.round(r * 0.135) + 'px ' + SERIF;
+    ctx.fillStyle = '#53636f';
+    ctx.fillText('PARTICIPATION', 0, r * 0.34);
+    ctx.textBaseline = 'alphabetic';
+    ctx.restore();
+  }
+
+  function captionRule(ctx, cx, y, w, value, caption) {
+    middle_at(ctx, value, cx, y - 22, '42px ' + SERIF, '#17212b');
+    ctx.strokeStyle = '#8f9aa3'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(cx - w / 2, y); ctx.lineTo(cx + w / 2, y); ctx.stroke();
+    tracked(ctx, caption, cx, y + 44, '26px ' + SERIF, '#53636f', 4);
+  }
+
+  function middle_at(ctx, text, cx, y, font, colour) {
+    ctx.font = font; ctx.fillStyle = colour; ctx.textAlign = 'center';
+    ctx.fillText(text, cx, y);
+  }
+
+  function draw() {
+    var ctx = canvas.getContext('2d'), i;
+
+    ctx.fillStyle = '#fbf8f1'; ctx.fillRect(0, 0, W, H);
+
+    ctx.strokeStyle = '#17565d'; ctx.lineWidth = 16;
+    ctx.strokeRect(64, 64, W - 128, H - 128);
+    ctx.strokeStyle = '#a8822f'; ctx.lineWidth = 3;
+    ctx.strokeRect(104, 104, W - 208, H - 208);
+
+    ctx.fillStyle = '#a8822f';                     // corner lozenges
+    [[104, 104], [W - 104, 104], [104, H - 104], [W - 104, H - 104]].forEach(function (p) {
+      ctx.save(); ctx.translate(p[0], p[1]); ctx.rotate(Math.PI / 4);
+      ctx.fillRect(-13, -13, 26, 26); ctx.restore();
+    });
+
+    tracked(ctx, 'CERTIFICATE', W / 2, 330, 'bold 110px ' + SERIF, '#0f3d43', 18);
+    tracked(ctx, 'OF PARTICIPATION', W / 2, 418, '50px ' + SERIF, '#a8822f', 16);
+    flourish(ctx, W / 2, 480, 300);
+
+    middle(ctx, 'This is to certify that', 600, 'italic 46px ' + SERIF, '#53636f');
+
+    var size = 150;                                 // name, shrunk to fit
+    do { ctx.font = 'bold ' + size + 'px ' + SERIF; size -= 3; }
+    while (ctx.measureText(state.name).width > 1560 && size > 44);
+    middle(ctx, state.name, 740, ctx.font, '#17212b');
+    var nw = Math.min(Math.max(ctx.measureText(state.name).width + 160, 700), 1720);
+    ctx.strokeStyle = '#17212b'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(W / 2 - nw / 2, 792); ctx.lineTo(W / 2 + nw / 2, 792); ctx.stroke();
+
+    middle(ctx, CFG.LEAD_IN, 880, 'italic 44px ' + SERIF, '#53636f');
+    middle(ctx, CFG.TITLE, 1000, 'bold 94px ' + SERIF, '#17565d');
+
+    ctx.font = '38px ' + SERIF;
+    var lines = wrap(ctx, CFG.SUBTITLE, 1620);
+    for (i = 0; i < lines.length; i++) middle(ctx, lines[i], 1078 + i * 52, '38px ' + SERIF, '#53636f');
+
+    seal(ctx, W / 2, 1370, 118);
+    captionRule(ctx, 520, 1400, 500, state.date, 'DATE COMPLETED');
+    captionRule(ctx, W - 520, 1400, 500, state.id, 'CERTIFICATE ID');
+
+    middle(ctx, 'Self-certified by the participant · Records participation only · Not an accredited qualification',
+           1560, 'italic 29px ' + SERIF, '#53636f');
+  }
+
+  /* ---------- output ---------- */
+
+  function bytesFromDataUrl(url) {
+    var bin = atob(url.split(',')[1]), out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  function pdfText(s) {                            // UTF-16BE hex string
+    var hex = 'FEFF';
+    for (var i = 0; i < s.length; i++) hex += s.charCodeAt(i).toString(16).toUpperCase().padStart(4, '0');
+    return '<' + hex + '>';
+  }
+
+  function pdfDate(d) {
+    var p = function (n) { return String(n).padStart(2, '0'); };
+    var off = -d.getTimezoneOffset(), sign = off >= 0 ? '+' : '-';
+    return "(D:" + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) +
+           p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds()) +
+           sign + p(Math.abs(off) / 60 | 0) + "'" + p(Math.abs(off) % 60) + "')";
+  }
+
+  function buildPdf(jpeg) {                        // single page, US Letter landscape
+    var enc = new TextEncoder(), parts = [], at = [], len = 0;
+    function put(d) { var b = typeof d === 'string' ? enc.encode(d) : d; parts.push(b); len += b.length; }
+    function obj(n, body) { at[n] = len; put(n + ' 0 obj\n' + body + '\nendobj\n'); }
+
+    var stream = 'q 792 0 0 612 0 0 cm /Im0 Do Q';
+
+    put('%PDF-1.4\n%âãÏÓ\n');
+    obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
+    obj(2, '<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+    obj(3, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 792 612] ' +
+           '/Resources << /XObject << /Im0 4 0 R >> /ProcSet [/PDF /ImageC] >> /Contents 5 0 R >>');
+    at[4] = len;
+    put('4 0 obj\n<< /Type /XObject /Subtype /Image /Width ' + W + ' /Height ' + H +
+        ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + jpeg.length + ' >>\nstream\n');
+    put(jpeg);
+    put('\nendstream\nendobj\n');
+    obj(5, '<< /Length ' + stream.length + ' >>\nstream\n' + stream + '\nendstream');
+    obj(6, '<< /Title ' + pdfText('Certificate of Participation — ' + state.name) +
+           ' /Subject ' + pdfText(CFG.TITLE) +
+           ' /Author ' + pdfText(CFG.ISSUER) +
+           ' /Keywords ' + pdfText(state.id) +
+           ' /Producer ' + pdfText(CFG.ISSUER) +
+           ' /CreationDate ' + pdfDate(new Date()) + ' >>');
+
+    var xref = len;
+    put('xref\n0 7\n0000000000 65535 f \n');
+    for (var n = 1; n <= 6; n++) put(String(at[n]).padStart(10, '0') + ' 00000 n \n');
+    put('trailer\n<< /Size 7 /Root 1 0 R /Info 6 0 R >>\nstartxref\n' + xref + '\n%%EOF');
+    return new Blob(parts, { type: 'application/pdf' });
+  }
+
+  function save(blob, filename) {
+    var url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = filename; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+  }
+
+  function filename(ext) {
+    var safe = state.name.replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '') || 'Participant';
+    return 'Inclusive-by-Design-Certificate-' + safe + '.' + ext;
+  }
+
+  /* ---------- events ---------- */
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (hpEl.value) return;
+
+    nameEl.removeAttribute('aria-invalid');
+    var name = tidy(nameEl.value);
+
+    if (name.length < 2) {
+      nameEl.setAttribute('aria-invalid', 'true');
+      say('Please enter your name as it should appear on the certificate.', true);
+      nameEl.focus(); return;
+    }
+    if (CFG.COMPLETION_CODE &&
+        codeEl.value.trim().toLowerCase() !== CFG.COMPLETION_CODE.toLowerCase()) {
+      say('That completion code does not match. Check the final screen of the module.', true);
+      codeEl.focus(); return;
+    }
+    if (!okEl.checked) {
+      say('Please confirm that you completed the module.', true);
+      okEl.focus(); return;
+    }
+    var wait = Math.ceil((lastRun() + CFG.COOLDOWN_SECONDS * 1000 - Date.now()) / 1000);
+    if (wait > 0) {
+      say('Please wait ' + wait + ' second' + (wait === 1 ? '' : 's') + ' before generating another certificate.', true);
+      return;
+    }
+
+    state.name = name;
+    state.date = today();
+    state.id = certId(name.toLowerCase() + '|' + state.date);
+
+    draw();
+    markRun();
+    result.hidden = false;
+    idline.textContent = 'Certificate ID ' + state.id + ' · issued ' + state.date +
+                         '. The ID is a reference for your own records; it is not externally verifiable.';
+    say('Your certificate is ready.', false);
+    result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  $('pdf').addEventListener('click', function () {
+    save(buildPdf(bytesFromDataUrl(canvas.toDataURL('image/jpeg', 0.94))), filename('pdf'));
+  });
+
+  $('png').addEventListener('click', function () {
+    canvas.toBlob(function (b) { save(b, filename('png')); }, 'image/png');
+  });
+
+  $('print').addEventListener('click', function () { window.print(); });
+})();
+</script>
+</body>
+</html>
